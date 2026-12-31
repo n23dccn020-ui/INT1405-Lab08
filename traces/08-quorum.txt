@@ -1,0 +1,16 @@
+INT1405 | Lab08 | 08-quorum
+PID Proxy, S1..S5 = [22744, 14672, 3120, 5096, 8684, 19004] | NR=3, NW=3
+[CRASH] S3 PID 5096
+[CRASH] S4 PID 8684
+[CRASH] S5 PID 19004
+[GET] S3 | TimeoutError: timed out
+[GET] S4 | TimeoutError: timed out
+[GET] S5 | TimeoutError: timed out
+[GET] user1 | S1: MISSING | S2: MISSING | 2/3
+[READ] FAIL đúng dự kiến | GET thiếu quorum 2/3
+[GET] S3 | TimeoutError: timed out
+[GET] S4 | TimeoutError: timed out
+[GET] S5 | TimeoutError: timed out
+[GET] user1 | S1: MISSING | S2: MISSING | 2/3
+[WRITE] FAIL đúng dự kiến | GET thiếu quorum 2/3
+[PASS] 08-quorum

@@ -1,0 +1,8 @@
+INT1405 | Lab08 | 03-invalid
+PID Proxy, S1..S5 = [22744, 11156, 11816, 14164, 3216, 14672] | NR=3, NW=3
+[REJECT] NR,NW=(2, 3) | Cần NR + NW > 5 và 2 × NW > 5
+[REJECT] NR,NW=(4, 2) | Cần NR + NW > 5 và 2 × NW > 5
+[REJECT] NR,NW=(0, 5) | NR và NW phải là số nguyên từ 1 đến 5
+[REJECT] NR,NW=(6, 3) | NR và NW phải là số nguyên từ 1 đến 5
+Cấu hình giữ nguyên NR=3, NW=3
+[PASS] 03-invalid

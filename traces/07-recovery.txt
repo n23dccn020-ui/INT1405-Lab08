@@ -1,0 +1,25 @@
+INT1405 | Lab08 | 07-recovery
+PID Proxy, S1..S5 = [22744, 7784, 22200, 17504, 4388, 23300] | NR=3, NW=3
+[GET] user1 | S1: MISSING | S2: MISSING | S3: MISSING | S4: MISSING | S5: MISSING | 5/5
+[PUT] user1 | S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | S4: 'Bob' v1 | S5: 'Bob' v1 | 5/5
+[WRITE] user1 -> 'Bob' v1 | ACK đủ NW=5
+S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | S4: 'Bob' v1 | S5: 'Bob' v1
+[CRASH] S5 PID 23300 dừng trước DELETE
+[GET] user1 | S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | 3/3
+[PUT] user1 | S1: TOMBSTONE v2 | S2: TOMBSTONE v2 | S3: TOMBSTONE v2 | 3/3
+[DELETE] user1 -> TOMBSTONE v2 | ACK đủ NW=3
+[RECOVERY] S5 PID mới 19324 | snapshot: 'Bob' v1
+S1: TOMBSTONE v2 | S2: TOMBSTONE v2 | S3: TOMBSTONE v2 | S4: 'Bob' v1 | S5: 'Bob' v1
+[GET] user1 | S5: 'Bob' v1 | S4: 'Bob' v1 | S1: TOMBSTONE v2 | 3/3
+[READ] user1 -> TOMBSTONE v2 | KEY NOT FOUND
+[2026-12-31T22:51:39.275][S3] GOSSIP PUSH <- S5 | trước: user1=TOMBSTONE v2 -> sau: user1=TOMBSTONE v2
+[2026-12-31T22:51:39.281][S5] GOSSIP PULL <- S3 | trước: user1='Bob' v1 -> sau: user1=TOMBSTONE v2
+[2026-12-31T22:51:39.314][S5] GOSSIP PUSH <- S2 | trước: user1=TOMBSTONE v2 -> sau: user1=TOMBSTONE v2
+[2026-12-31T22:51:39.315][S2] GOSSIP PULL <- S5 | trước: user1=TOMBSTONE v2 -> sau: user1=TOMBSTONE v2
+[2026-12-31T22:51:39.704][S2] GOSSIP PUSH <- S4 | trước: user1=TOMBSTONE v2 -> sau: user1=TOMBSTONE v2
+[2026-12-31T22:51:39.709][S4] GOSSIP PULL <- S2 | trước: user1='Bob' v1 -> sau: user1=TOMBSTONE v2
+S1: TOMBSTONE v2 | S2: TOMBSTONE v2 | S3: TOMBSTONE v2 | S4: TOMBSTONE v2 | S5: TOMBSTONE v2
+[GOSSIP] Hội tụ 5/5 sau 1.38 s kể từ khi bật
+[GET] user1 | S5: TOMBSTONE v2 | S4: TOMBSTONE v2 | S3: TOMBSTONE v2 | 3/3
+[READ] user1 -> TOMBSTONE v2 | KEY NOT FOUND
+[PASS] 07-recovery

@@ -1,0 +1,17 @@
+INT1405 | Lab08 | 04-gossip
+PID Proxy, S1..S5 = [22744, 9568, 21608, 9760, 20720, 13204] | NR=3, NW=3
+[GET] user1 | S1: MISSING | S2: MISSING | S3: MISSING | 3/3
+[PUT] user1 | S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | 3/3
+[WRITE] user1 -> 'Bob' v1 | ACK đủ NW=3
+S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | S4: MISSING | S5: MISSING
+[2026-12-31T22:51:16.071][S1] GOSSIP PUSH <- S3 | trước: user1='Bob' v1 -> sau: user1='Bob' v1
+[2026-12-31T22:51:16.072][S3] GOSSIP PULL <- S1 | trước: user1='Bob' v1 -> sau: user1='Bob' v1
+[2026-12-31T22:51:16.505][S1] GOSSIP PUSH <- S5 | trước: user1='Bob' v1 -> sau: user1='Bob' v1
+[2026-12-31T22:51:16.511][S5] GOSSIP PULL <- S1 | trước: MISSING -> sau: user1='Bob' v1
+[2026-12-31T22:51:16.843][S1] GOSSIP PUSH <- S2 | trước: user1='Bob' v1 -> sau: user1='Bob' v1
+[2026-12-31T22:51:16.844][S2] GOSSIP PULL <- S1 | trước: user1='Bob' v1 -> sau: user1='Bob' v1
+[2026-12-31T22:51:17.279][S5] GOSSIP PUSH <- S4 | trước: user1='Bob' v1 -> sau: user1='Bob' v1
+[2026-12-31T22:51:17.283][S4] GOSSIP PULL <- S5 | trước: MISSING -> sau: user1='Bob' v1
+S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | S4: 'Bob' v1 | S5: 'Bob' v1
+[GOSSIP] Hội tụ 5/5 sau 1.88 s kể từ khi bật
+[PASS] 04-gossip

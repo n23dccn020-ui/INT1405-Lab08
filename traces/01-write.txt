@@ -1,0 +1,7 @@
+INT1405 | Lab08 | 01-write
+PID Proxy, S1..S5 = [22744, 6092, 13928, 5260, 18992, 15144] | NR=3, NW=3
+[GET] user1 | S1: MISSING | S2: MISSING | S3: MISSING | 3/3
+[PUT] user1 | S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | 3/3
+[WRITE] user1 -> 'Bob' v1 | ACK đủ NW=3
+S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | S4: MISSING | S5: MISSING
+[PASS] 01-write

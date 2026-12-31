@@ -1,0 +1,15 @@
+INT1405 | Lab08 | 02-read
+PID Proxy, S1..S5 = [22744, 7448, 11784, 6824, 23016, 21204] | NR=3, NW=3
+[GET] user1 | S1: MISSING | S2: MISSING | S3: MISSING | 3/3
+[PUT] user1 | S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | 3/3
+[WRITE] user1 -> 'Bob' v1 | ACK đủ NW=3
+S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Bob' v1 | S4: MISSING | S5: MISSING
+[GET] user1 | S4: MISSING | S5: MISSING | S2: 'Bob' v1 | 3/3
+[READ] user1 -> 'Bob' v1
+[GET] user1 | S3: 'Bob' v1 | S4: MISSING | S5: MISSING | 3/3
+[PUT] user1 | S3: 'Alice' v2 | S4: 'Alice' v2 | S5: 'Alice' v2 | 3/3
+[WRITE] user1 -> 'Alice' v2 | ACK đủ NW=3
+S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Alice' v2 | S4: 'Alice' v2 | S5: 'Alice' v2
+[GET] user1 | S1: 'Bob' v1 | S2: 'Bob' v1 | S3: 'Alice' v2 | 3/3
+[READ] user1 -> 'Alice' v2
+[PASS] 02-read
